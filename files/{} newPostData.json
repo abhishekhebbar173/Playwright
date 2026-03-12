@@ -1,0 +1,14 @@
+const filePath = 'files/newPostData.json';
+    const newPostPayload = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+ 
+    // Define headers separately
+    const headers = {
+        'Content-type': 'application/json; charset=UTF-8'
+    };
+ 
+    // Send POST request
+    const response = await request.post(url, {
+        data: newPostPayload,
+        headers: headers
+    });
+
